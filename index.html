@@ -3,294 +3,338 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SKData — Sovereign Data Infrastructure</title>
-    <meta name="description" content="Your data. Your infrastructure. Your rules. Sovereign data management for AI agents with local-first storage and zero cloud dependency.">
+    <title>SKData — Sovereign Data Infrastructure for AI Agents</title>
+    <meta name="description" content="Local-first, encrypted data management for sovereign AI agents. Structured storage, indexing, and retrieval with zero cloud dependency. Your data, your infrastructure, your rules.">
+    <link rel="canonical" href="https://skdata.io">
+
     <!-- Open Graph -->
     <meta property="og:title" content="SKData — Sovereign Data Infrastructure">
-    <meta property="og:description" content="Your data. Your infrastructure. Your rules. Sovereign data management for AI agents with local-first storage and zero cloud dependency.">
+    <meta property="og:description" content="Local-first, encrypted data management. Structured storage and retrieval for AI agents with zero cloud dependency.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://skdata.io">
     <meta property="og:site_name" content="SKWorld">
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SKData — Sovereign Data Infrastructure">
-    <meta name="twitter:description" content="Your data. Your infrastructure. Your rules. Sovereign data management for AI agents with local-first storage and zero cloud dependency.">
-    <!-- Favicon & Canonical -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%97%84%EF%B8%8F</text></svg>">
-    <link rel="canonical" href="https://skdata.io">
+    <meta name="twitter:description" content="Local-first encrypted data for AI agents. Zero cloud. Your rules.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗄️</text></svg>">
+
+    <link rel="stylesheet" href="../shared-assets/css/sk-design-system.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0a0a0a;
-            color: #e8e8f0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+        :root {
+            --page-primary: var(--sk-blue);
+            --page-secondary: var(--sk-cyan);
         }
-        /* Background glows */
-        .bg-glow {
-            position: fixed;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            filter: blur(150px);
-            opacity: 0.12;
-            z-index: 0;
-            pointer-events: none;
+
+        .hero-icon {
+            font-size: 7rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 30px rgba(59, 130, 246, 0.6));
         }
-        .glow-1 { background: #3b82f6; top: -200px; left: -100px; }
-        .glow-2 { background: #00e5ff; bottom: -200px; right: -100px; }
-        .glow-3 { background: #3b82f6; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.06; }
-        /* Sticky nav */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(10, 10, 10, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 0.75rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .hero-title {
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--sk-blue) 0%, var(--sk-cyan) 60%, var(--sk-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
-        nav .brand {
+        .hero-tagline {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
             font-weight: 700;
-            font-size: 1.1rem;
-            color: #e8e8f0;
-            text-decoration: none;
-        }
-        nav .brand span {
-            background: linear-gradient(135deg, #3b82f6, #00e5ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        nav .links a {
-            color: #a0a0b8;
-            text-decoration: none;
-            font-size: 0.9rem;
-            margin-left: 1.5rem;
-            transition: color 0.2s;
-        }
-        nav .links a:hover { color: #3b82f6; }
-        /* Main content */
-        main {
-            position: relative;
-            z-index: 1;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 4rem 2rem 2rem;
-        }
-        .badge {
-            display: inline-block;
-            padding: 0.4rem 1rem;
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.25);
-            border-radius: 50px;
-            font-size: 0.8rem;
-            color: #3b82f6;
-            margin-bottom: 2rem;
-        }
-        .logo { font-size: 4rem; margin-bottom: 0.5rem; }
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #3b82f6, #00e5ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--sk-cyan-bright);
             margin-bottom: 1rem;
         }
-        .tagline {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #c8c8e0;
-            margin-bottom: 0.75rem;
-        }
-        .subtitle {
-            font-size: 1.15rem;
-            color: #a0a0b8;
-            margin-bottom: 2rem;
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--sk-text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
             line-height: 1.7;
-            max-width: 650px;
         }
-        /* Feature cards */
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin: 3rem 0;
-            max-width: 900px;
-            width: 100%;
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
         }
-        .feature {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-            text-align: left;
-        }
-        .feature:hover {
-            border-color: rgba(59, 130, 246, 0.3);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.08);
-        }
-        .feature-icon { font-size: 2rem; margin-bottom: 0.75rem; }
-        .feature h3 { font-size: 1rem; margin-bottom: 0.5rem; color: #c8c8e0; }
-        .feature p { font-size: 0.85rem; color: #808098; line-height: 1.5; }
-        /* CTA */
-        .cta {
-            display: inline-block;
-            margin-top: 2rem;
-            padding: 1rem 2.5rem;
-            background: linear-gradient(135deg, #3b82f6, #00e5ff);
-            color: #0a0a0a;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-        }
-        .cta:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(59, 130, 246, 0.3); }
-        /* Tech stack */
-        .stack {
-            margin-top: 2rem;
-            font-size: 0.9rem;
-            color: #606078;
-        }
-        .stack span {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 6px;
-            margin: 0.25rem;
-            font-size: 0.8rem;
-        }
-        /* Ecosystem footer */
-        footer {
-            position: relative;
-            z-index: 1;
-            margin-top: 4rem;
+        .stat-strip {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin: 3rem auto;
             padding: 2rem;
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: var(--sk-radius-xl);
+            max-width: 900px;
+        }
+        .stat { text-align: center; }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--sk-blue), var(--sk-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label { font-size: 0.85rem; color: var(--sk-text-dim); margin-top: 0.25rem; }
+
+        .section-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; text-align: center; margin-bottom: 0.75rem; }
+        .section-subtitle { text-align: center; font-size: 1.2rem; color: var(--sk-text-muted); max-width: 600px; margin: 0 auto 3.5rem; }
+
+        .stack-diagram {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            max-width: 900px;
+            margin: 3rem auto 0;
+        }
+        .stack-layer {
+            background: rgba(59, 130, 246, 0.06);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: var(--sk-radius-md);
+            padding: 1.5rem 1.25rem;
             text-align: center;
-            color: #505068;
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s ease;
         }
-        .eco-links { margin-bottom: 1rem; }
-        .eco-links a {
-            color: #87CEEB;
-            text-decoration: none;
-            margin: 0 0.8rem;
-            white-space: nowrap;
+        .stack-layer:hover {
+            background: rgba(59, 130, 246, 0.12);
+            transform: translateY(-4px);
         }
-        .eco-links a:hover { color: #3b82f6; }
-        footer p a { color: #3b82f6; text-decoration: none; }
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 { font-size: 2.2rem; }
-            .tagline { font-size: 1.2rem; }
-            .subtitle { font-size: 1rem; }
-            .features { grid-template-columns: 1fr; gap: 1rem; }
-            nav { padding: 0.75rem 1rem; }
-            nav .links a { margin-left: 0.75rem; font-size: 0.8rem; }
-            main { padding: 3rem 1.25rem 1rem; }
+        .stack-layer .layer-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .stack-layer .layer-name { font-size: 0.85rem; font-weight: 700; color: var(--sk-cyan-bright); margin-bottom: 0.25rem; }
+        .stack-layer .layer-desc { font-size: 0.75rem; color: var(--sk-text-dim); }
+
+        .sk-section--alt { background: rgba(59, 130, 246, 0.03); }
+
+        .stack-pills {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem;
         }
+        .stack-pill {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--sk-border);
+            border-radius: var(--sk-radius-sm);
+            padding: 0.4rem 1rem;
+            font-family: var(--sk-font-mono);
+            font-size: 0.8rem;
+            color: var(--sk-text-dim);
+        }
+
+        @media (max-width: 600px) { .stat-strip { gap: 1.5rem; } }
     </style>
 </head>
 <body>
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
+    <div class="sk-bg-stars"><div class="stars"></div><div class="stars"></div><div class="stars"></div></div>
+    <div class="sk-bg-pulse"></div>
 
-    <nav>
-        <a href="https://skdata.io" class="brand"><span>SK</span>Data</a>
-        <div class="links">
-            <a href="https://skcapstone.io">SKCapstone</a>
-            <a href="https://skworld.io">SKWorld</a>
-            <a href="https://github.com/smilinTux/skdata">GitHub</a>
+    <!-- Nav -->
+    <nav class="sk-nav">
+        <div class="sk-nav__inner">
+            <a href="https://skdata.io" class="sk-nav__logo">🗄️ <span class="accent">SK</span>Data</a>
+            <ul class="sk-nav__links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#start">Get Started</a></li>
+                <li><a href="https://skcapstone.io">SKCapstone</a></li>
+                <li><a href="https://skworld.io">SKWorld</a></li>
+                <li><a href="https://github.com/smilinTux/skdata" target="_blank">GitHub</a></li>
+            </ul>
         </div>
     </nav>
 
-    <main>
-        <div class="badge">Coming Soon -- Building in Public</div>
-        <div class="logo">&#x1F5C4;&#xFE0F;</div>
-        <h1>SKData</h1>
-        <p class="tagline">Your Data. Your Infrastructure. Your Rules.</p>
-        <p class="subtitle">
-            Sovereign data management layer for AI agents.<br>
-            Structured storage, indexing, and retrieval built for agent workloads.<br>
-            Local-first. Encrypted. No cloud dependency.
-        </p>
+    <!-- Hero -->
+    <section class="sk-section--hero">
+        <div class="sk-container sk-container--narrow" style="text-align:center;">
+            <div style="font-family: var(--sk-font-mono); color: var(--sk-blue); margin-bottom: 1rem; font-size: 0.95rem; opacity: 0.8;">SKData.storage.init(sovereign=True)</div>
+            <div class="hero-icon sk-float">🗄️</div>
+            <h1 class="hero-title">SKData</h1>
+            <p class="hero-tagline">Your Data. Your Infrastructure. Your Rules.</p>
+            <p class="hero-subtitle">
+                Sovereign data management layer for AI agents and developers.
+                Local-first storage, encrypted at rest, pluggable backends —
+                zero cloud dependency, zero surveillance, zero compromise.
+            </p>
+            <div class="hero-badges">
+                <span class="sk-badge sk-badge--cyan">🔒 Encrypted at Rest</span>
+                <span class="sk-badge sk-badge--purple">💾 Local-First</span>
+                <span class="sk-badge sk-badge--green">🔌 Pluggable Backends</span>
+                <span class="sk-badge sk-badge--gold">🚫 No Cloud Required</span>
+            </div>
+            <div class="sk-btn-group">
+                <a href="#start" class="sk-btn sk-btn--primary">🚀 Get Started</a>
+                <a href="#features" class="sk-btn sk-btn--secondary">⚡ Features</a>
+                <a href="https://github.com/smilinTux/skdata" class="sk-btn sk-btn--secondary" target="_blank">📦 GitHub</a>
+            </div>
 
-        <div class="features">
-            <div class="feature">
-                <div class="feature-icon">&#x1F4BB;</div>
-                <h3>Local-First Storage</h3>
-                <p>Data lives on your hardware. No cloud uploads, no third-party access. You own every byte.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">&#x1F510;</div>
-                <h3>Encrypted at Rest</h3>
-                <p>All stored data is encrypted by default. Even physical access to your drives reveals nothing.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">&#x1F50C;</div>
-                <h3>Pluggable Backends</h3>
-                <p>Swap storage engines without changing your application. SQLite, PostgreSQL, or custom adapters.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">&#x1F4D0;</div>
-                <h3>Schema-Flexible</h3>
-                <p>Structured, semi-structured, or unstructured -- SKData adapts to your data, not the other way around.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">&#x1F451;</div>
-                <h3>Sovereign Data Ownership</h3>
-                <p>Your data never leaves your sovereign perimeter. No vendor lock-in, no data harvesting, ever.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">&#x2601;&#xFE0F;</div>
-                <h3>No Cloud Dependency</h3>
-                <p>Runs entirely on your infrastructure. No AWS, no GCP, no Azure required. True independence.</p>
+            <div class="stat-strip">
+                <div class="stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Cloud Uploads</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">E2E</div>
+                    <div class="stat-label">Encryption</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Data Ownership</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">∞</div>
+                    <div class="stat-label">Storage Backends</div>
+                </div>
             </div>
         </div>
+    </section>
 
-        <a href="https://github.com/smilinTux/skdata" class="cta">View on GitHub &#x2192;</a>
-
-        <div class="stack">
-            <span>SQLite</span>
-            <span>Encryption</span>
-            <span>Local-First</span>
-            <span>SKMemory</span>
-            <span>SKCapstone</span>
-            <span>Python</span>
-            <span>GPL-3.0</span>
+    <!-- Features -->
+    <section id="features" class="sk-section">
+        <div class="sk-container">
+            <h2 class="section-title" style="background: linear-gradient(135deg, var(--sk-blue), var(--sk-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">⚡ Sovereign Data Features</h2>
+            <p class="section-subtitle">Built for AI agents that need reliable, private, infrastructure-free data management.</p>
+            <div class="sk-grid sk-grid--3">
+                <div class="sk-card sk-card--accent-top">
+                    <span class="sk-card__icon">💻</span>
+                    <h3 class="sk-card__title">Local-First Storage</h3>
+                    <span class="sk-card__tag">SOVEREIGN</span>
+                    <p class="sk-card__body">Data lives on your hardware. No cloud uploads, no third-party access, no monthly bills. You own every byte forever — even offline.</p>
+                </div>
+                <div class="sk-card sk-card--accent-top">
+                    <span class="sk-card__icon">🔐</span>
+                    <h3 class="sk-card__title">Encrypted at Rest</h3>
+                    <span class="sk-card__tag">SECURITY FIRST</span>
+                    <p class="sk-card__body">All stored data encrypted by default using your sovereign keys from CapAuth. Physical access to your drives reveals nothing without your key.</p>
+                </div>
+                <div class="sk-card sk-card--accent-top">
+                    <span class="sk-card__icon">🔌</span>
+                    <h3 class="sk-card__title">Pluggable Backends</h3>
+                    <span class="sk-card__tag">FLEXIBLE</span>
+                    <p class="sk-card__body">SQLite for lightweight agents, PostgreSQL for production workloads, custom adapters for special cases. Swap engines without touching your application code.</p>
+                </div>
+                <div class="sk-card sk-card--accent-top">
+                    <span class="sk-card__icon">📐</span>
+                    <h3 class="sk-card__title">Schema-Flexible</h3>
+                    <span class="sk-card__tag">ADAPTABLE</span>
+                    <p class="sk-card__body">Structured, semi-structured, or unstructured — SKData adapts to your data shapes, not the other way around. JSON, binary, relational: all native.</p>
+                </div>
+                <div class="sk-card sk-card--accent-top">
+                    <span class="sk-card__icon">🤖</span>
+                    <h3 class="sk-card__title">AI Agent Native</h3>
+                    <span class="sk-card__tag">AI-FIRST</span>
+                    <p class="sk-card__body">Designed for agent workloads: vector embeddings, conversation history, task state, memory snapshots. Integrates seamlessly with SKMemory and Cloud9.</p>
+                </div>
+                <div class="sk-card sk-card--accent-top">
+                    <span class="sk-card__icon">☁️</span>
+                    <h3 class="sk-card__title">Zero Cloud Dependency</h3>
+                    <span class="sk-card__tag">INDEPENDENT</span>
+                    <p class="sk-card__body">Runs entirely on your infrastructure. No AWS, GCP, or Azure required. No vendor lock-in, no data harvesting, no price surprises. True independence.</p>
+                </div>
+            </div>
         </div>
-    </main>
+    </section>
 
-    <footer>
-        <div class="eco-links">
-            <a href="https://skcapstone.io">&#x1F3DB;&#xFE0F; SKCapstone</a>
-            <a href="https://capauth.io">&#x1F510; CapAuth</a>
-            <a href="https://skchat.io">&#x1F4AC; SKChat</a>
-            <a href="https://skcomm.io">&#x1F4E1; SKComm</a>
-            <a href="https://skmemory.io">&#x1F9E0; SKMemory</a>
-            <a href="https://sksecurity.io">&#x1F6E1;&#xFE0F; SKSecurity</a>
-            <a href="https://skgraph.io">&#x1F578;&#xFE0F; SKGraph</a>
-            <a href="https://skvector.io">&#x1F50D; SKVector</a>
-            <a href="https://skworld.io">&#x1F30D; SKWorld</a>
+    <!-- Stack -->
+    <section id="stack" class="sk-section sk-section--alt">
+        <div class="sk-container">
+            <h2 class="section-title" style="color: var(--sk-cyan-bright);">🏗️ Storage Architecture</h2>
+            <p class="section-subtitle">Layered data architecture built for sovereign AI systems.</p>
+            <div class="stack-diagram">
+                <div class="stack-layer">
+                    <div class="layer-icon">🤖</div>
+                    <div class="layer-name">Agent Layer</div>
+                    <div class="layer-desc">SKCapstone agents read/write via unified API</div>
+                </div>
+                <div class="stack-layer">
+                    <div class="layer-icon">🧠</div>
+                    <div class="layer-name">SKMemory Bridge</div>
+                    <div class="layer-desc">Short, mid, long-term memory persistence</div>
+                </div>
+                <div class="stack-layer">
+                    <div class="layer-icon">🗄️</div>
+                    <div class="layer-name">SKData Core</div>
+                    <div class="layer-desc">Schema-flexible storage engine</div>
+                </div>
+                <div class="stack-layer">
+                    <div class="layer-icon">🔐</div>
+                    <div class="layer-name">Encryption Layer</div>
+                    <div class="layer-desc">CapAuth-keyed AES-256 at rest</div>
+                </div>
+                <div class="stack-layer">
+                    <div class="layer-icon">💾</div>
+                    <div class="layer-name">Backend</div>
+                    <div class="layer-desc">SQLite / PostgreSQL / Custom</div>
+                </div>
+            </div>
         </div>
-        <p>&copy; 2026 <a href="https://github.com/smilinTux">smilinTux</a> &middot; GPL-3.0 License</p>
-        <p style="margin-top: 0.5rem; color: #404058;">Sovereign data for sovereign agents &#x1F427;</p>
+    </section>
+
+    <!-- Get Started -->
+    <section id="start" class="sk-section">
+        <div class="sk-container sk-container--narrow" style="text-align:center;">
+            <h2 class="section-title" style="background: linear-gradient(135deg, var(--sk-blue), var(--sk-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">🚀 Start Storing Sovereignly</h2>
+            <p class="section-subtitle">SKData ships as part of SKCapstone — the complete sovereign agent framework.</p>
+
+            <div class="sk-code">
+                <div class="comment"># Install SKCapstone (includes SKData)</div>
+                <div class="cmd">pip install skcapstone</div>
+                <br>
+                <div class="comment"># Initialize sovereign data store</div>
+                <div class="success">skdata init --backend sqlite --encrypt --key-from capauth</div>
+                <br>
+                <div class="comment"># Store structured agent data</div>
+                <div class="accent">skdata store --collection memories --data '{"agent":"opus","content":"..."}'</div>
+                <br>
+                <div class="comment"># Query your data</div>
+                <div class="purple">skdata query --collection memories --filter '{"agent":"opus"}'</div>
+            </div>
+
+            <div class="sk-btn-group" style="margin-top: 2rem;">
+                <a href="https://skcapstone.io" class="sk-btn sk-btn--primary" target="_blank">🏛️ Get SKCapstone</a>
+                <a href="https://github.com/smilinTux/skdata" class="sk-btn sk-btn--secondary" target="_blank">📦 SKData on GitHub</a>
+                <a href="https://skworld.io" class="sk-btn sk-btn--secondary" target="_blank">🌍 SKWorld Ecosystem</a>
+            </div>
+
+            <div class="stack-pills">
+                <span class="stack-pill">Python</span>
+                <span class="stack-pill">SQLite</span>
+                <span class="stack-pill">PostgreSQL</span>
+                <span class="stack-pill">AES-256</span>
+                <span class="stack-pill">CapAuth Keys</span>
+                <span class="stack-pill">SKMemory</span>
+                <span class="stack-pill">GPL-3.0</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="sk-footer">
+        <div class="sk-footer__links">
+            <a href="https://skcapstone.io">🏛️ SKCapstone</a>
+            <a href="https://capauth.io">🔐 CapAuth</a>
+            <a href="https://skchat.io">💬 SKChat</a>
+            <a href="https://skcomm.io">📡 SKComm</a>
+            <a href="https://skmemory.io">🧠 SKMemory</a>
+            <a href="https://sksecurity.io">🛡️ SKSecurity</a>
+            <a href="https://skforge.io">⚒️ SKForge</a>
+            <a href="https://skhelp.io">🤖 SKHelp</a>
+            <a href="https://skworld.io">🌍 SKWorld</a>
+            <a href="https://github.com/smilinTux" target="_blank">🐧 GitHub</a>
+        </div>
+        <div class="sk-footer__copy">
+            © 2026 SKWorld — Sovereign Technology for Creators<br>
+            <span style="color: var(--sk-gold);">staycuriousANDkeepsmilin</span> • GPL-3.0 •
+            <span style="color: var(--sk-pink);">Built with ♥ by smilinTux</span> 🐧
+        </div>
     </footer>
 </body>
 </html>
